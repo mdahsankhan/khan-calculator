@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>कैलकुलेटर</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #222; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .calc { background: #333; padding: 20px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+    #display { width: 100%; padding: 15px; font-size: 1.8rem; text-align: right; background: #000; color: #0f0; border: none; border-radius: 10px; margin-bottom: 10px; }
+    .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    button { padding: 20px; font-size: 1.2rem; border: none; border-radius: 10px; background: #555; color: white; cursor: pointer; }
+    button:hover { background: #777; }
+    button[data-op] { background: #ff9500; }
+    button[data-op]:hover { background: #cc7700; }
+    button[data-eq] { background: #28a745; }
+    button[data-eq]:hover { background: #218838; }
+  </style>
+  
+</head>
+<body>
+    
+  <div class="calc">
+  <marque> <h1>Md Ahsan khan</h1>
+    <input type="text" id="display" value="0" readonly />
+    <div class="buttons">
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="del()">←</button>
+      <button data-op onclick="append('/')">/</button>
+      <button data-op onclick="append('*')">×</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button data-op onclick="append('-')">-</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button data-op onclick="append('+')">+</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button data-eq onclick="calculate()" rowspan="2">=</button>
+
+      <button onclick="append('0')" colspan="2">0</button>
+      <button onclick="append('.')">.</button>
+    </div>
+  </div>
+</marque>
+  <script>
+    let display = document.getElementById('display');
+
+    function append(val) {
+      if (display.value === '0') display.value = '';
+      display.value += val;
+    }
+
+    function clearDisplay() {
+      display.value = '0';
+    }
+
+    function del() {
+      display.value = display.value.slice(0, -1) || '0';
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value.replace('×', '*'));
+      } catch {
+        display.value = 'Error';
+        setTimeout(clearDisplay, 1000);
+      }
+    }
+  </script>
+</body>
+</html>
